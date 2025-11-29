@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiaTransform AutoDialer – India’s #1 AI Voice + Multi-Channel Outreach Bot</title>
+    <meta name="description" content="10,000+ Calls रोज़ | Press-1 Transfer | Auto Follow-up on WhatsApp, Telegram, SMS & Gmail | Hyperlocal Targeting | Voice + Hindi TTS | Only ₹1 per campaign">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6D28D9;
+            --primary-dark: #5B21B6;
+            --secondary: #F59E0B;
+            --accent: #10B981;
+            --text: #1F2937;
+            --light: #F8FAFC;
+            --gray: #64748B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Hind', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .logo span { color: var(--secondary); }
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(109,40,217,0.4);
+        }
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(109,40,217,0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            background: linear-gradient(90deg, #F59E0B, #FCD34D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(16,185,129,0.2);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 1px solid var(--accent);
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+        }
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: var(--text);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* Outreach Types */
+        .outreach {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f9aff, #667eea);
+            color: white;
+        }
+        .outreach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .outreach-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .outreach-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 100px 0;
+            background: var(--light);
+        }
+        .price-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .price {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        .price sub { font-size: 1.5rem; }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 120px 0;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #1e3a8a, var(--primary));
+        }
+        .final-cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+        }
+        .final-cta .cta-btn {
+            font-size: 1.5rem;
+            padding: 18px 48px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+        .footer-links a {
+            color: #aaa;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        .founder {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.3rem; }
+            .section-title { font-size: 2.5rem; }
+            .stats { gap: 2rem; }
+            .stat-num { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">India<span>Transform</span></div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#outreach">Outreach Types</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="https://t.me/IndiaTransformBot" class="cta-btn">Start Free Trial</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">India का #1 AI AutoDialer Bot</div>
+            <h1>10,000+ Calls<br>Automatically हर दिन</h1>
+            <p>Press-1 से सीधा Transfer | Missed Call पर Auto Follow-up WhatsApp, Telegram, SMS & Gmail से | Hyperlocal Targeting | अपनी आवाज़ में Call</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-num">1.2Cr+</div>
+                    <div class="stat-label">Calls Delivered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">87%</div>
+                    <div class="stat-label">Average Answer Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">1.8L+</div>
+                    <div class="stat-label">Hot Leads Generated</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-label">Running Non-Stop</div>
+                </div>
+            </div>
+
+            <a href="https://t.me/IndiaTransformBot" class="cta-btn" style="font-size:1.5rem;padding:18px 48px;margin-top:2rem;display:inline-block;">
+                Start Now – First 100 Calls FREE
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Top Brands Trust IndiaTransform</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">Phone In Use</div>
+                    <h3>AI Voice Calls + Press-1 Transfer</h3>
+                    <p>Hindi TTS या अपनी आवाज़ में कॉल | जो प्रेस करे 1, सीधा आपके पास आएगा</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">Megaphone</div>
+                    <h3>Hyperlocal Outreach</h3>
+                    <p>Area, Society, PG/Hostel के हिसाब से टारगेट | 50,000+ पिनकोड कवर</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">Robot</div>
+                    <h3>Auto Follow-up Engine</h3>
+                    <p>Missed call पर तुरंत WhatsApp, Telegram, SMS या Gmail से मैसेज आपके अकाउंट से</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">Microphone</div>
+                    <h3>Record Your Own Voice</h3>
+                    <p>अपनी आवाज़ में रिकॉर्ड करें | Personal touch = 3x ज्यादा response</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">Chart Increasing</div>
+                    <h3>Real-Time Dashboard</h3>
+                    <p>Live monitoring | Instant lead alerts | Full analytics | Export reports</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">Shield Check</div>
+                    <h3>100% Safe & Compliant</h3>
+                    <p>आपके Telegram/WhatsApp/Gmail से मैसेज जाता है | हमारा सर्वर सिर्फ ट्रिगर करता है</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outreach Types -->
+    <section class="outreach" id="outreach">
+        <div class="container">
+            <h2 class="section-title">हर तरह का Outreach – On Demand</h2>
+            <div class="outreach-grid">
+                <div class="outreach-card">
+                    <h3>B2B Outreach</h3>
+                    <p>Companies, Shops Dealers Distributors</p>
+                </div>
+                <div class="outreach-card">
+                    <h3>B2C Outreach</h3>
+                    <p>Residential societies, apartments, housing complexes</p>
+                </div>
+                <div class="outreach-card">
+                    <h3>D2C Brands → Customers</h3>
+                    <p>E-commerce, coaching, real estate, services</p>
+                </div>
+                <div class="outreach-card">
+                    <h3>D2B Brands → Businesses</h3>
+                    <p>Franchise, partnership, B2B sales</p>
+                </div>
+                <div class="outreach-card">
+                    <h3>Political Campaigns</h3>
+                    <p>Booth-level, ward-level, constituency-level outreach</p>
+                </div>
+                <div class="outreach-card">
+                    <h3>Event & Wedding Management</h3>
+                    <p>Invitation calls + RSVP + follow-ups</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple & Transparent Pricing</h2>
+            <div class="price-card">
+                <h3>Pay Per Campaign</h3>
+                <div class="price">₹999</div>
+                <p><sub>per campaign (up to 10,000 calls)</sub></p>
+                <ul style="text-align:left;margin:2rem 0;line-height:2;">
+                    <li>Unlimited Contacts in One Campaign</li>
+                    <li>Voice + TTS दोनों</li>
+                    <li>Auto Follow-up (TG + WA + SMS + Gmail)</li>
+                    <li>Hyperlocal Targeting</li>
+                    <li>Real-time Dashboard</li>
+                    <li>24×7 Support</li>
+                </ul>
+                <a href="https://t.me/IndiaTransformBot" class="cta-btn" style="display:inline-block;margin-top:1rem;">Buy Credits Now</a>
+            </div>
+            <p style="text-align:center;margin-top:3rem;font-size:1.3rem;color:var(--gray);">
+                First 100 Calls Absolutely FREE | No card required
+            </p>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>10X Your Sales & Leads<br>Starting Today</h2>
+            <p style="font-size:1.5rem;margin-bottom:3rem;opacity:0.9;">
+                50,000+ businesses already using IndiaTransform
+            </p>
+            <a href="https://t.me/IndiaTransformBot" class="cta-btn">
+                Start FREE Trial – 100 Calls Free
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="color:white;font-size:2.5rem;margin-bottom:1rem;">India<span>Transform</span></div>
+            <p>India's Most Advanced AI Voice Broadcasting & Follow-up System</p>
+            <div class="footer-links" style="margin:2rem 0;">
+                <a href="https://t.me/IndiaTransformBot">Telegram Bot</a>
+                <a href="https://indiatransform.com">Website</a>
+                <a href="tel:+919643644684">+91 96436 44684</a>
+            </div>
+            <div class="founder">
+                Created with ❤️ by <strong>Sharan Khanna</strong><br>
+                Founder & CEO, IndiaTransform
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.feature-card, .outreach-card, .price-card').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
